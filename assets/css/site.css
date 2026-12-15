@@ -521,3 +521,50 @@ p { text-wrap: pretty; }
   .contact__link-value { font-size: 1.125rem; }
   .case__shot figcaption { padding: 9px 12px; }
 }
+
+/* 13 Language switch, Arabic type and RTL -------------------------------- */
+.top__lang {
+  font-size: var(--t-100); font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.17em;
+  color: var(--ink-2);
+  padding: 9px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+.top__lang:hover { color: var(--ink); border-color: var(--line-2); }
+
+[dir="rtl"] {
+  --sans: "IBM Plex Sans Arabic", "Inter Tight", system-ui, sans-serif;
+  --display: "Amiri", "Fraunces", "Iowan Old Style", Georgia, serif;
+  --t-300: 0.9375rem;
+  --t-400: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+}
+[dir="rtl"] body { line-height: 1.92; }
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 {
+  line-height: 1.36; letter-spacing: 0; font-weight: 400;
+}
+[dir="rtl"] .hero__title { line-height: 1.28; letter-spacing: 0; max-width: 17ch; }
+[dir="rtl"] .head__title, [dir="rtl"] .contact__title { line-height: 1.32; }
+[dir="rtl"] .about__lead { line-height: 1.6; letter-spacing: 0; }
+[dir="rtl"] .hero__lede { line-height: 1.85; letter-spacing: 0; }
+[dir="rtl"] .case__title { line-height: 1.4; }
+[dir="rtl"] .eyebrow, [dir="rtl"] .case__meta, [dir="rtl"] .tags li,
+[dir="rtl"] .glance__title, [dir="rtl"] .glance__list dt, [dir="rtl"] .service__num,
+[dir="rtl"] .step__num, [dir="rtl"] .contact__link-label, [dir="rtl"] .footer__inner p,
+[dir="rtl"] .disclaimer, [dir="rtl"] .case__shot figcaption, [dir="rtl"] .build__list li::before,
+[dir="rtl"] .top__nav, [dir="rtl"] .top__cta, [dir="rtl"] .top__lang, [dir="rtl"] .btn,
+[dir="rtl"] .case__link, [dir="rtl"] .build__sub, [dir="rtl"] .about__sub {
+  letter-spacing: 0; text-transform: none;
+}
+[dir="rtl"] .build__list li { padding-inline-start: var(--s6); padding-inline-end: 0; }
+[dir="rtl"] .build__list li::before { left: auto; right: 0; }
+[dir="rtl"] .plain li { padding-left: 0; padding-inline-start: var(--s5); }
+[dir="rtl"] .plain li::before { left: auto; right: 0; }
+[dir="rtl"] .top__nav a { background-position: 100% 100%; }
+[dir="rtl"] .case__link svg { transform: scaleX(-1); }
+[dir="rtl"] .case__link:hover svg { transform: scaleX(-1) translate(1px, -1px); }
+[dir="rtl"] .glance__list dd { line-height: 1.75; }
+[dir="rtl"] .contact__link-value { letter-spacing: 0; }
+[dir="rtl"] .footer__inner p:last-child { letter-spacing: 0; }
+[dir="rtl"] .brand__name { font-size: 0.9375rem; }
