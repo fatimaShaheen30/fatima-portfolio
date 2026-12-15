@@ -198,11 +198,13 @@ p { text-wrap: pretty; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 var(--s6);
   grid-auto-rows: 1fr;
+  align-items: stretch;
   counter-reset: build;
 }
 .build__list li {
   counter-increment: build;
   position: relative;
+  display: flex; align-items: center;
   padding: var(--s3) 0 var(--s3) var(--s6);
   border-bottom: 1px solid var(--line-soft, var(--line));
   font-size: var(--t-300);
