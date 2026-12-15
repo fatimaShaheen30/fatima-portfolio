@@ -197,6 +197,7 @@ p { text-wrap: pretty; }
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0 var(--s6);
+  grid-auto-rows: 1fr;
   counter-reset: build;
 }
 .build__list li {
@@ -241,6 +242,7 @@ p { text-wrap: pretty; }
   border-top: 1px solid var(--line);
 }
 .case:first-child { padding-top: 0; border-top: none; }
+.case--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .case--flip .case__text { order: 2; }
 .case--flip .case__shot { order: 1; }
 
@@ -285,8 +287,8 @@ p { text-wrap: pretty; }
 
 .case__shot { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
 .case__shot a { display: block; }
-.case__shot img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top center; transition: transform 600ms ease; }
-.case__shot:hover img { transform: scale(1.012); }
+.case__shot img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; object-position: top left; transform: scale(1.015); transform-origin: 0 0; transition: transform 600ms ease; }
+.case__shot:hover img { transform: scale(1.028); }
 .case__shot figcaption {
   font-size: 0.625rem; letter-spacing: 0.08em; text-transform: uppercase;
   color: var(--ink-4);
@@ -341,7 +343,7 @@ p { text-wrap: pretty; }
 .contact__line { color: #B9B4A6; margin-top: var(--s4); max-width: 44ch; font-size: var(--t-300); }
 .contact__links { display: grid; gap: 0; }
 .contact__link {
-  display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--s3);
+  display: grid; gap: 6px;
   padding-block: var(--s4);
   border-bottom: 1px solid #332F27;
   transition: border-color 160ms ease, color 160ms ease;
@@ -350,7 +352,7 @@ p { text-wrap: pretty; }
 .contact__link:hover { border-bottom-color: var(--paper); }
 .contact__link-label {
   font-size: 0.625rem; letter-spacing: 0.13em; text-transform: uppercase; color: #918C7E;
-  width: 4.5rem; flex: none;
+  flex: none;
 }
 .contact__link-value {
   font-size: clamp(1.0625rem, 0.9rem + 0.9vw, 1.5rem);
@@ -406,6 +408,11 @@ p { text-wrap: pretty; }
   .build__list { grid-template-columns: minmax(0, 1fr); }
   .grid { grid-template-columns: minmax(0, 1fr); }
   .footer__inner { flex-direction: column; gap: var(--s2); }
+}
+
+@media (max-width: 560px) {
+  .eyebrow { font-size: 0.625rem; letter-spacing: 0.1em; }
+  .eyebrow::before { display: none; }
 }
 
 @media (max-width: 460px) {
